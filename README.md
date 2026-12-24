@@ -37,3 +37,7 @@ Transactions → Features → Detector → Flagged alerts → AI assistant → I
 **Precision:** Of the transactions flagged as fraud, the share that really were fraud.
 **Recall:** Of all the actual fraud, the share the model caught.
 **PR-AUC:** How well the model balances precision and recall across all thresholds (higher is better).
+
+## Development Process:
+**01_Exploring-Data:** ran exploratory analysis on the dataset using pandas
+**02_first_model:** My first model is a logistic regression that predicts the probability of fraud from three features: transaction amount, whether it happened at night, and purchase category. I evaluate it with PR-AUC (precision-recall area under the curve) because fraud is rare.
