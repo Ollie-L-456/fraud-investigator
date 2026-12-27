@@ -24,7 +24,7 @@ Transactions → Features → Detector → Flagged alerts → AI assistant → I
 | Model | Precision | Recall | PR-AUC |Frauds Caught |
 |---|---|---|---| --- |
 | Logistic regression | 62.3% | 47.0% | 0.494 | 756 |
-| XGBoost | TBD | TBD | TBD | TBD |
+| XGBoost | 91.8% | 69.3% | 0.87 | 1113 |
 
 ### Models:
 **Logistic Regression:** A simpler ML model to compare results against XGBoost
@@ -38,7 +38,20 @@ Transactions → Features → Detector → Flagged alerts → AI assistant → I
 **Recall:** Of all the actual fraud, the share the model caught.
 **PR-AUC:** How well the model balances precision and recall across all thresholds (higher is better).
 
+### Why XGBoost Performed Better:
+XGBoost raised PR-AUC from 0.494 to 0.870 and caught 1,113 frauds, compared
+with 756 for logistic regression, using the same 1,213 alerts. False alarms
+fell from 457 to 100.
+
+Because the nature of fraud depends on a number of features and rises and falls across different ranges. As well as the fact that fraudulent transactions are far more infrequent than valid ones. Logistic regression struggles to assign a weight for each feature. Where as XGBoost builds decision trees one after another: thus allowing it to learn the different combinations of different features that typically result in fraud. An example being a large number of purchases one night all in a category with high resale value would be an obvious indication of potential fraud to humans (and XGBoost) but logistic regression struggles to come to that conclusion.
+
+That said, the data is simulated, and its fraud patterns are probably cleaner than ones in real life, so the model would likely have a lower performance in real life. 
+
 ## Development Process:
-**01_Exploring-Data:** ran exploratory analysis on the dataset using pandas
+**01_Exploring-Data:** ran exploratory analysis on the dataset using pandas. Only 0.58% of transactions are fraud, so accuracy is misleading: flagging nothing would score 99.4%. I used precision, recall and PR-AUC instead.
 
 **02_first_model:** My first model is a logistic regression that predicts the probability of fraud from three features: transaction amount, whether it happened at night, and purchase category. I evaluate it with PR-AUC (precision-recall area under the curve) because fraud is rare.
+
+**03_NewModel:** I added customer history, such as how an amount compares with that customer's past average, using only earlier transactions to avoid leakage. I tested distance from home but dropped it because it was nearly identical for fraud and legitimate purchases.
+
+**04_xgBoost:** I used the features from my latest (most successful) logistic regression model but implemented them in the tree-based XGBoost model. This performed better since it rebuilds decision trees (each one correcting the last), allowing the model to better understand how combinations of features can detect fraud.
