@@ -18,7 +18,7 @@ Transactions → Features → Detector → Flagged alerts → AI assistant → I
 - **Interface:** Streamlit
 
 ## Dataset
-[Name of dataset](link). Download it and place it in `data/`.
+This project uses the [Credit Card Transactions Fraud Detection Dataset (https://www.kaggle.com/datasets/kartik2112/fraud-detection) from Kaggle. It contains **simulated** credit card transactions, so no real customer data is used.
 
 ## Results
 | Model | Precision | Recall | PR-AUC |Frauds Caught |
