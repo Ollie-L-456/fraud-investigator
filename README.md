@@ -24,7 +24,7 @@ This project uses the [Credit Card Transactions Fraud Detection Dataset (https:/
 | Model | Precision | Recall | PR-AUC |Frauds Caught |
 |---|---|---|---| --- |
 | Logistic regression | 62.3% | 47.0% | 0.494 | 756 |
-| XGBoost | 91.8% | 69.3% | 0.87 | 1113 |
+| XGBoost | 91.8% | 69.3% | 0.870 | 1113 |
 
 ### Models:
 **Logistic Regression:** A simpler ML model to compare results against XGBoost
