@@ -22,7 +22,8 @@ Transactions → Features → Detector → Flagged alerts → AI assistant → I
 
 ## Results
 | Model | Precision | Recall | PR-AUC |Frauds Caught |
-|---|---|---|---|
+|---|---|---|---| --- |
+
 | Logistic regression | 62.3% | 47.0% | 49.4% | 756 |
 | XGBoost | TBD | TBD | TBD | TBD |
 
