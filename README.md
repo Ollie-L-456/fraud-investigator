@@ -21,10 +21,10 @@ Transactions → Features → Detector → Flagged alerts → AI assistant → I
 [Name of dataset](link). Download it and place it in `data/`.
 
 ## Results
-| Model | Precision | Recall | PR-AUC |
+| Model | Precision | Recall | PR-AUC |Frauds Caught |
 |---|---|---|---|
-| Logistic regression | TBD | TBD | TBD |
-| XGBoost | TBD | TBD | TBD |
+| Logistic regression | 62.3% | 47.0% | 49.4% | 756 |
+| XGBoost | TBD | TBD | TBD | TBD |
 
 ### Models:
 **Logistic Regression:** A simpler ML model to compare results against XGBoost
