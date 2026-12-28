@@ -26,6 +26,19 @@ This project uses the [Credit Card Transactions Fraud Detection Dataset (https:/
 | Logistic regression | 62.3% | 47.0% | 0.494 | 756 |
 | XGBoost | 91.8% | 69.3% | 0.870 | 1113 |
 
+### Chosen Threshold
+
+I chose the threshold with the lowest total cost, meaning missed fraud plus
+review costs, assuming each review costs $25.
+
+| Final model | Threshold | Alerts | Precision | Recall | Frauds caught |
+|---|---|---|---|---|---|
+| XGBoost | 0.04 | 3,291 | 45.0% | 92.1% | 1,480 of 1,607 |
+
+Precision is lower than in the comparison above because the model flags more
+transactions. Missing a fraud usually costs far more than reviewing a
+legitimate purchase, so the extra alerts are worth it.
+
 ### Models:
 **Logistic Regression:** A simpler ML model to compare results against XGBoost
 - trained by minimizing log-loss, which penalizes confident wrong predictions, so it learns useful fraud probabilities rather than just yes/no labels
