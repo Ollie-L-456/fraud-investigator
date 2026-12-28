@@ -60,6 +60,21 @@ Because the nature of fraud depends on a number of features and rises and falls 
 
 That said, the data is simulated, and its fraud patterns are probably cleaner than ones in real life, so the model would likely have a lower performance in real life. 
 
+### Final Test Results
+
+After fixing the model and threshold, I retrained on all of `fraudTrain.csv`
+and scored `fraudTest.csv` once.
+
+| Transactions | PR-AUC | Precision | Recall | Alerts | Frauds caught |
+|---|---|---|---|---|---|
+| 555,719 | 0.824 | 34.8% | 91.2% | 5,631 | 1,957 of 2,145 |
+
+Recall held up at 91.2%, compared with 92.1% on validation. Precision fell
+from 45.0% to 34.8%, mainly because fraud was rarer in the test period (0.39%
+of transactions, compared with 0.59%). The share of legitimate transactions
+wrongly flagged stayed at about 0.67%, so the model itself behaved
+consistently.
+
 ## Development Process:
 **01_Exploring-Data:** ran exploratory analysis on the dataset using pandas. Only 0.58% of transactions are fraud, so accuracy is misleading: flagging nothing would score 99.4%. I used precision, recall and PR-AUC instead.
 
